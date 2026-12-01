@@ -10,7 +10,7 @@ the security checks, and updates this file when it lands.
 
 | What | Version | Pinned in |
 | --- | --- | --- |
-| Python | `>=3.10,<4.0`; CI uses 3.11 | `pyproject.toml` (`requires-python`), `.github/workflows/*.yml` |
+| Python | `>=3.11,<4.0`; CI uses 3.11 | `pyproject.toml` (`requires-python`), `.github/workflows/*.yml` |
 | uv | unpinned (`astral-sh/setup-uv@v5` in CI) | `uv.lock`, committed |
 | Build backend | hatchling with hatch-vcs, version from the git tag | `pyproject.toml` (`[build-system]`, `[tool.hatch.version]`) |
 
