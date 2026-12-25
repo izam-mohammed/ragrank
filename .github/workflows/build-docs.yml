@@ -9,12 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Documentation build
-        uses: johannes-huther/webhook.sh@v1.0.0
+        uses: johannes-huther/webhook.sh@837277d6d505c27885903a1e7f1c45dd9adc618c # v1.0.0
         with:
           webhook_url: ${{ secrets.DOC_WEBHOOK_URL }}
           webhook_secret: ${{ secrets.DOC_TOKEN }}
       - name: API ref build
-        uses: johannes-huther/webhook.sh@v1.0.0
+        uses: johannes-huther/webhook.sh@837277d6d505c27885903a1e7f1c45dd9adc618c # v1.0.0
         with:
           webhook_url: ${{ secrets.APIREF_WEBHOOK_URL }}
           webhook_secret: ${{ secrets.APIREF_TOKEN }}
