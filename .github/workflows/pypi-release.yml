@@ -5,7 +5,17 @@ on:
       - created
 
 jobs:
+  # A leaked secret fails the scan, and then nothing is published.
+  scan:
+    permissions:
+      contents: read
+    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@f70db1b99c495ebe9c560b0ce34bde1a385f38fb # main
+    with:
+      ecosystem: python
+      codeql-languages: '["python","actions"]'
+
   publish:
+    needs: scan
     strategy:
       fail-fast: false
       matrix:

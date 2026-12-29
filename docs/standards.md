@@ -24,8 +24,8 @@ the security checks, and updates this file when it lands.
 | Unit and offline tests | pytest | `pytest.ini` (marker `openai`) | `make test-offline` (`pytest -m "not openai" tests`) | all pass |
 | Tests needing a key | pytest | `pytest.ini` | `make test-openai`, needs `OPENAI_API_KEY` | all pass; not run in CI |
 | Coverage | pytest-cov | `pyproject.toml` (`[tool.coverage.*]`) | `make code_coverage` | reported only, no floor |
-| Dependency audit | none | | | not checked |
-| Secret scan | none | | | not checked |
+| Dependency audit | osv-scanner, in the shared security scan | `.github/workflows/pypi-release.yml` | at release | reports, does not block |
+| Secret scan | gitleaks, in the shared security scan | `.github/workflows/pypi-release.yml` | at release | no findings; nothing is published otherwise |
 | Static analysis | ruff's `S` (flake8-bandit) rules, in the lint | `pyproject.toml` | `make lint` | no findings in `src/` |
 | Build | uv with hatchling | `pyproject.toml` | `make build_dist` | builds a wheel and sdist |
 | Docs | Sphinx | `docs/docs/conf.py`, `docs/api_reference/conf.py` | `make build_docs` | builds |
@@ -60,8 +60,9 @@ as a test.
 
 - `.github/workflows/lint.yml`: `make lint` on every `push`.
 - `.github/workflows/tests.yml`: `make test-offline` on every `push`.
-- `.github/workflows/pypi-release.yml`: `uv build` and `uv publish` when a
-  GitHub release is created (uses the `PYPI_TOKEN` secret).
+- `.github/workflows/pypi-release.yml`: the shared security scan, then
+  `uv build` and `uv publish`, when a GitHub release is created (uses the
+  `PYPI_TOKEN` secret).
 - `.github/workflows/build-docs.yml`: calls the Read the Docs webhooks when
   a release is created.
 - `.github/workflows/fun.yml`: a first-interaction greeting bot.
